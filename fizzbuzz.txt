@@ -1,0 +1,27 @@
+git init fizzbuzz
+git commit -m "int i = 1;"
+git branch loop/fizzbuzz
+  			git commit -m "while i <= 20:"
+  			git branch check/fizzbuzz
+   			git commit -m "if i % 15 == 0:"
+   			git commit -m "print 'FizzBuzz';"
+git checkout loop/fizzbuzz
+  			git merge check/fizzbuzz
+  			git branch check/fizz
+    			git commit -m "elif i % 3 == 0:"
+    			git commit -m "print 'Fizz';"
+  			git checkout loop/fizzbuzz
+  			git merge check/fizz
+  			git branch check/buzz
+    			git commit -m "elif i % 5 == 0:"
+    			git commit -m "print 'Buzz';"
+ 			git checkout loop/fizzbuzz
+  			git merge check/buzz
+  			git branch check/default
+    			git commit -m "else:"
+    			git commit -m "print i;"
+  			git checkout loop/fizzbuzz
+  			git merge check/default
+  			git commit -m "i = i + 1;"
+git checkout main
+git merge loop/fizzbuzz
